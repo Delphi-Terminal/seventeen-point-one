@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='paper'] {
+  --bg: #fbf9f4;
+  --surface: #f5f1e8;
+  --ink: #1c1a17;
+  --muted: #6b6559;
+  --rule: #d9d2c3;
+  --accent: #7a1f2b;
+  --accent-contrast: #fbf9f4;
+  --font-body: var(--font-serif);
+  --leading: 1.75;
+}
+
+[data-theme='editorial'] {
+  --bg: #ffffff;
+  --surface: #f6f4f0;
+  --ink: #0b0a09;
+  --muted: #6a645c;
+  --rule: #e6e2da;
+  --accent: #b4121f;
+  --accent-contrast: #ffffff;
+  --font-body: var(--font-serif);
+  --leading: 1.55;
+}
+
+[data-theme='terminal'] {
+  --bg: #f4f4f2;
+  --surface: #ebebe7;
+  --ink: #111111;
+  --muted: #595957;
+  --rule: #d3d3cf;
+  --accent: #0049ff;
+  --accent-contrast: #ffffff;
+  --font-body: var(--font-sans);
+  --leading: 1.7;
+}
+
+[data-theme='dusk'] {
+  --bg: #121114;
+  --surface: #1b1a1e;
+  --ink: #ece7dc;
+  --muted: #9a9487;
+  --rule: #2a2830;
+  --accent: #e3a857;
+  --accent-contrast: #121114;
+  --font-body: var(--font-serif);
+  --leading: 1.75;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.prose-reader p {
+  margin: 0 0 1.15em 0;
+}
+.prose-reader p.cita,
+.prose-reader p.source,
+.prose-reader p.auth {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-style: italic;
+}
+.prose-reader blockquote {
+  margin: 1em 0;
+  padding-left: 1em;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+.prose-reader h3,
+.prose-reader h4,
+.prose-reader h5 {
+  font-weight: 600;
+  margin-top: 1.6em;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.01em;
+}
+.prose-reader h3 { font-size: 1.1rem; }
+.prose-reader h4 { font-size: 1rem; }
+.prose-reader aside.note {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  padding: 0.8rem 1rem;
+  margin: 1.2rem 0;
+  font-size: 0.95rem;
+}
+.prose-reader em { font-style: italic; }
+
+.hairline { border-color: var(--rule); }
+
+[data-theme='editorial'] .prose-reader h3 { font-family: var(--font-serif); letter-spacing: -0.02em; }
+[data-theme='terminal'] .sectno { font-family: var(--font-mono); letter-spacing: -0.04em; }
